@@ -4,6 +4,7 @@ const {execFile}=require('node:child_process')
 const run=require('node:util').promisify(execFile)
 const output='public'
 fs.mkdirSync(output,{recursive:true})
+for(const name of ["cloud.png","logo.svg","shakira.jpg","soho.jpg","holly.webp","lara.jpg"]) fs.copyFileSync(name,path.join(output,name))
 let html=fs.readFileSync('index.html','utf8')
 const jobs=[...html.matchAll(/<article [^>]*id="([^"]+)"[\s\S]*?<figure><img [^>]*?src="([^"]+)"/g)].filter(m=>m[2].startsWith('https://'))
 async function cache([_,slug,url]){
